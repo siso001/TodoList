@@ -1,0 +1,64 @@
+{% extends 'todo/base.html' %}
+
+{% block header %}
+<h1>タスクの作成/編集</h1>
+{% endblock header %}
+
+{% block content %}
+<form method="POST">{% csrf_token %}
+  <div class="mt-4">
+    <div class="form-floating mb-3">
+      {{ form.title }}
+      <label for="id_title">タスク名</label>
+    </div>
+
+    <div class="form-floating mb-3">
+      {{ form.description }}
+      <label for="id_description">詳細</label>
+    </div>
+
+    <div class="form-floating mb-3">
+      {{ form.deadline }}
+      <label for="id_deadline">締切</label>
+    </div>
+
+    <div class="form-floating mb-3">
+      {{ form.priority }}
+      <label for="id_priority">優先度</label>
+    </div>
+
+    <div class="form-floating mb-3">
+      {{ form.tags }}
+      <label for="id_tags">タグ</label>
+    </div>
+
+    <div class="d-flex mb-3 color-select-flex">
+      {{ form.color }}
+      <div class="form-floating color-select">
+        <select id="id_color" class="form-select" name="color" onchange="setColor(this.value)">
+          <option value="{{ task.color }}">--選択してください--</option>
+          {% for color in system_colors %}
+          <option value="{{ color.hex }}">{{ color.name }}</option>
+          {% endfor %}
+        </select>  
+        <label for="id_color">テーマカラー</label>
+      </div>  
+    </div>
+
+    <div class="">
+      <a class="btn btn-outline-secondary" href="{% url 'list' %}" role="button">戻る</a>
+      {% if task.pk %}
+        <a class="btn btn-danger" style="color: #fff" href="{% url 'delete' task.pk %}">削除</a>
+      {% endif %}
+      <input class="btn btn-success float-end" type="submit" value="送信">
+    </div>
+  </div>
+</form>
+
+<script>
+  function setColor(value) {
+    document.getElementById('select_color').value = value;
+  }
+</script>
+
+{% endblock content %}

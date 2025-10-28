@@ -1,0 +1,91 @@
+{% extends 'todo/base.html' %}
+{% load static %}
+
+
+{% block header %}
+{% endblock header %}
+
+{% block content %}
+
+<div class="mt-4">
+  {% for task in tasks %}
+  <a href="{% url 'update' task.pk %}">
+    <div class="card mb-4">
+      <form method="POST" action="{% url 'update_is_completed' task.pk %}">
+        {% csrf_token %}
+        <input
+          class="checkbox"
+          type="checkbox"
+          name="is_completed"
+          {% if task.is_completed %}checked{% endif %}
+          onchange="this.form.submit()"
+        >        
+      </form>
+      <div class="card-body">
+        <h4>{{ task.title }}</h4>
+        <p>{{ task.description }}</p>
+        <div class="deadline">
+          <p><i class="fa-regular fa-calendar me-2" style="font-size: 14px;"></i><small>{{ task.deadline|date:"Y/m/d(D)" }}</small></p>
+          {% if task.days_remaining < 0 %}
+            <p class="over-deadline"><small>期限切れ</small></p>
+          {% elif task.days_remaining == 0 %}
+            <p class="safe-deadline"><small>今日中</small></p>
+          {% elif task.days_remaining %}
+            <p><small>残り{{ task.days_remaining }}日</small></p>
+          {% else %}
+            <p><small>設定されていません</small></p>
+          {% endif %}
+        </div>
+      </div>
+      <div class="hearts">
+        {% comment %} {% for i in range(1, 4) %}
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: 
+            {% if i >= task.priority %}
+              {{ task.color }}
+            {% else %}
+              #757575
+            {% endif %}
+          "></i>
+        </p>
+        {% endfor %} {% endcomment %}
+        {% if task.priority == 3 %}
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: {{ task.color }}"></i>
+        </p>
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: {{ task.color }}"></i>
+        </p>
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: {{ task.color }}"></i>
+        </p>
+        {% elif task.priority == 2 %}
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: {{ task.color }}"></i>
+        </p>
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: {{ task.color }}"></i>
+        </p>
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: #757575"></i>
+        </p>
+        {% else %}
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: {{ task.color }}"></i>
+        </p>
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: #757575"></i>
+        </p>
+        <p class="heart-icon">
+          <i class="fa-solid fa-heart" style="font-size: 25px; color: #757575"></i>
+        </p>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+<a class="btn btn-secondary w-100 btn-lg" href="{% url 'create' %}">新規作成</a>
+
+
+{% endblock content %}

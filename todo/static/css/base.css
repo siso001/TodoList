@@ -1,0 +1,188 @@
+body{
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  color: #464545;
+  background-color: #f2f2f2;
+  padding-top: 0px;
+}
+.header {
+  background-color: #e2e2e2;
+  padding: 10px 40px;
+  position: relative;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-weight: bold;
+  color: #302f2f;
+
+}
+.main {
+  margin: 40px auto;
+  width: 65vw;
+}
+.card {
+  border-radius: 20px;
+  border: none;
+  padding: 8px 30px;
+  display: flex;
+  flex-flow: row;
+}
+.checkbox {
+  margin: 25px 8px;
+  transform: scale(1.5); 
+  color: #464545;
+  accent-color: #009de0;
+}
+a {
+  text-decoration: none;
+  color: #464545;
+}
+a:focus, a:active, a:link, a:hover {
+  outline: none;
+  color: #464545;
+}  
+.hearts {
+  display: flex;
+  gap: 10px;
+  margin: 18px 8px;
+}
+.gray-icon {
+  fill: #757575;
+}
+.card-body {
+  height: 100%;
+}
+.deadline p{
+  margin-bottom: 0;
+}
+.deadline {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+}
+.todolist-title {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.todolist-title p {
+  margin-bottom: 10px;
+}
+.over-deadline {
+  color: #ff4242;
+}
+.safe-deadline {
+  color: #000;
+}
+.nav-ul {
+  width: 69vw;
+  display: flex;
+  list-style-type: none;
+  gap: 16px;
+  margin: 0;
+  padding: 9px 24px;
+  border-radius: 8px;
+  /* background-color: #fff; */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+}
+.nav-ul a {
+  padding: 0 8px;
+}
+.menu {
+  margin-left: auto;
+}
+@media screen and (max-width:1200px) {
+  .header {
+    padding: 10px 20px;
+  }  
+}
+
+.btn-success {
+  background: #00a86b; 
+  color: #ffffff;
+  border-color: #00a86b;
+}
+
+.btn-success:hover, .btn-success:focus, 
+.btn-success:active, .btn-success:active:focus, .btn-success:active:hover, .btn-primary:active.focus,
+.btn-success.active, .btn-success.active:focus, .btn-success.active:hover, .btn-primary.active.focus,
+.open > .dropdown-toggle.btn-success, 
+.open > .dropdown-toggle.btn-success:hover,
+.open > .dropdown-toggle.btn-success:focus, 
+.open > .dropdown-toggle.btn-success.focus,
+.btn-success.disabled:hover, .btn-success[disabled]:hover, fieldset[disabled] .btn-primary:hover,
+.btn-success.disabled:focus, .btn-success[disabled]:focus, fieldset[disabled] .btn-primary:focus,
+.btn-success.disabled.focus, .btn-success[disabled].focus, fieldset[disabled] .btn-primary.focus {
+  background: #018252;
+  color: #ffffff;
+  border-color: #018252;
+}
+/* 
+.btn-primary.outline {
+  border: 3px solid 好きな色; //アウトラインのみのボタンの線の色
+  color: 好きな色; //アウトラインのみのボタンのテキストの色
+} */
+
+.btn-secondary {
+  background: #464545; 
+  color: #ffffff;
+  border-color: #464545;
+}
+
+.btn-secondary:hover, .btn-secondary:focus, 
+.btn-secondary:active, .btn-secondary:active:focus, .btn-secondary:active:hover, .btn-primary:active.focus,
+.btn-secondary.active, .btn-secondary.active:focus, .btn-secondary.active:hover, .btn-primary.active.focus,
+.open > .dropdown-toggle.btn-secondary, 
+.open > .dropdown-toggle.btn-secondary:hover,
+.open > .dropdown-toggle.btn-secondary:focus, 
+.open > .dropdown-toggle.btn-secondary.focus,
+.btn-secondary.disabled:hover, .btn-secondary[disabled]:hover, fieldset[disabled] .btn-primary:hover,
+.btn-secondary.disabled:focus, .btn-secondary[disabled]:focus, fieldset[disabled] .btn-primary:focus,
+.btn-secondary.disabled.focus, .btn-secondary[disabled].focus, fieldset[disabled] .btn-primary.focus {
+  background: #292929;
+  color: #ffffff;
+  border-color: #464545;
+}
+
+.btn-outline-secondary {
+  background: #ffffff00; 
+  color: #2f2f2f;
+  border-color: #2f2f2f;
+}
+
+.btn-outline-secondary:hover, .btn-outline-secondary:focus, 
+.btn-outline-secondary:active, .btn-outline-secondary:active:focus, .btn-outline-secondary:active:hover, .btn-outline-secondary:active.focus,
+.btn-outline-secondary.active, .btn-outline-secondary.active:focus, .btn-outline-secondary.active:hover, .btn-outline-secondary.active.focus,
+.open > .dropdown-toggle.btn-outline-secondary, 
+.open > .dropdown-toggle.btn-outline-secondary:hover,
+.open > .dropdown-toggle.btn-outline-secondary:focus, 
+.open > .dropdown-toggle.btn-outline-secondary.focus,
+.btn-outline-secondary.disabled:hover, .btn-outline-secondary[disabled]:hover, fieldset[disabled] .btn-primary:hover,
+.btn-outline-secondary.disabled:focus, .btn-outline-secondary[disabled]:focus, fieldset[disabled] .btn-primary:focus,
+.btn-outline-secondary.disabled.focus, .btn-outline-secondary[disabled].focus, fieldset[disabled] .btn-primary.focus {
+  background: #2f2f2f;
+  color: #ffffff;
+  border-color: #2f2f2f;
+}
+
+
+
+.color-select-flex {
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.color-select {
+  width: 42%;
+}
+
+.id_color {
+  height: 56px;
+  width: 60px;
+}

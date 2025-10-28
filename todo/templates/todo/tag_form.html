@@ -1,0 +1,42 @@
+{% extends 'todo/base.html' %}
+
+{% block header %}
+<h1>タスクの作成/編集</h1>
+{% endblock header %}
+
+{% block content %}
+<form method="POST">{% csrf_token %}
+  <div class="mt-4">
+    <div class="form-floating mb-3">
+      {{ form.title }}
+      <label for="id_title">タグ名</label>
+    </div>
+
+    <div class="d-flex mb-3 color-select-flex">
+      {{ form.color }}
+      <div class="form-floating color-select">
+        <select id="id_color" class="form-select" name="color" onchange="setColor(this.value)">
+          <option value="{{ task.color }}">--選択してください--</option>
+          {% for color in system_colors %}
+          <option value="{{ color.hex }}">{{ color.name }}</option>
+          {% endfor %}
+        </select>  
+        <label for="id_color">テーマカラー</label>
+      </div>  
+    </div>
+
+
+    <div class="">
+      <a class="btn btn-outline-secondary" href="{% url 'list' %}" role="button">戻る</a>
+      <input class="btn btn-success float-end" type="submit" value="送信">
+    </div>
+  </div>
+</form>
+
+<script>
+  function setColor(value) {
+    document.getElementById('select_color').value = value;
+  }
+</script>
+
+{% endblock content %}
